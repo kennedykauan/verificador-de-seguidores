@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Verificador de Seguidores IG",
+  "version": "1.0.0",
+  "description": "Analise seus seguidores no Instagram: descubra quem não te segue de volta, quem você não segue e quem deixou de te seguir — 100% local e seguro.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "https://i.instagram.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "src/panel/index.html"
+  },
+  "action": {
+    "default_title": "Verificador de Seguidores IG",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "src/content/ig-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

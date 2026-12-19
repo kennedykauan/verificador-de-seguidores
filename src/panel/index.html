@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificador de Seguidores IG</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header fixo -->
+    <header class="app-header">
+      <div class="brand-group">
+        <img src="../../assets/icon-32.png" alt="Logo" class="brand-icon" width="24" height="24">
+        <div class="brand-text">
+          <h1 class="brand-title">Verificador IG</h1>
+          <span class="brand-subtitle" id="header-account-status">100% local no navegador</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <select id="account-select" class="account-select" aria-label="Selecionar conta">
+          <option value="">Sem conta salva</option>
+        </select>
+
+        <button type="button" id="btn-theme" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="btn-expand" class="icon-btn" title="Abrir em aba cheia (Dashboard)" aria-label="Abrir Dashboard em aba cheia">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="btn-settings" class="icon-btn" title="Configurações e Backup" aria-label="Configurações e Backup">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Barra de coleta -->
+      <section class="action-bar card">
+        <div class="action-primary-group">
+          <button type="button" id="btn-scan-now" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>Verificar agora</span>
+          </button>
+
+          <select id="speed-select" class="speed-select" title="Velocidade da coleta automática" aria-label="Velocidade da coleta">
+            <option value="safe">Modo Seguro</option>
+            <option value="normal">Modo Normal</option>
+          </select>
+        </div>
+
+        <button type="button" id="btn-open-import" class="btn btn-secondary">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Importar ZIP/JSON</span>
+        </button>
+      </section>
+
+      <!-- Banner de status da aba do Instagram -->
+      <section id="ig-status-banner" class="status-banner hidden" role="status">
+        <div class="status-banner-body">
+          <span class="status-banner-dot"></span>
+          <p id="ig-status-message" class="status-banner-text"></p>
+        </div>
+        <div class="status-banner-actions">
+          <button type="button" id="btn-open-ig" class="btn btn-sm btn-ghost">Abrir Instagram</button>
+          <button type="button" id="btn-refresh-ig" class="btn btn-sm btn-ghost">Recarregar status</button>
+        </div>
+      </section>
+
+      <!-- Card de progresso ao vivo -->
+      <section id="scan-progress-card" class="progress-card card hidden">
+        <div class="progress-header">
+          <div>
+            <span id="scan-phase-badge" class="badge badge-accent">Seguidores</span>
+            <strong id="scan-progress-title" class="progress-title">Coletando dados...</strong>
+          </div>
+          <span id="scan-progress-counts" class="progress-counts">0</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="scan-progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <p id="scan-progress-message" class="progress-message">Preparando varredura...</p>
+
+        <div class="progress-controls">
+          <button type="button" id="btn-pause-resume" class="btn btn-sm btn-secondary">Pausar</button>
+          <button type="button" id="btn-cancel-scan" class="btn btn-sm btn-danger">Cancelar</button>
+        </div>
+      </section>
+
+      <!-- Estado vazio (boas-vindas) -->
+      <section id="empty-welcome" class="welcome-card card hidden">
+        <div class="welcome-icon-wrap">
+          <svg class="welcome-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <h2>Comece sua primeira análise</h2>
+        <p class="welcome-desc">
+          Compare seus seguidores e quem você segue com segurança, 100% dentro do seu navegador.
+        </p>
+
+        <div class="welcome-options">
+          <div class="welcome-option">
+            <strong>1. Coleta automática na aba do Instagram</strong>
+            <p>Abra <code>instagram.com</code> logado na sua conta e clique em <strong>Verificar agora</strong>.</p>
+          </div>
+          <div class="welcome-option">
+            <strong>2. Importar arquivo oficial da Meta (Risco zero)</strong>
+            <p>Envie o arquivo <code>.zip</code> ou <code>.json</code> baixado na Central de Contas da Meta.</p>
+          </div>
+        </div>
+
+        <div class="welcome-cta">
+          <button type="button" id="btn-welcome-scan" class="btn btn-primary">Verificar agora</button>
+          <button type="button" id="btn-welcome-import" class="btn btn-secondary">Importar ZIP/JSON</button>
+        </div>
+      </section>
+
+      <!-- Conteúdo de análise (visível quando há snapshot) -->
+      <div id="analysis-container" class="hidden">
+        <!-- 4 KPIs -->
+        <section class="kpi-grid" aria-label="Resumo da conta">
+          <article class="kpi-card card">
+            <span class="kpi-label">Seguidores</span>
+            <div class="kpi-value-row">
+              <strong id="kpi-followers" class="kpi-value">0</strong>
+              <span id="kpi-followers-delta" class="kpi-delta hidden"></span>
+            </div>
+          </article>
+
+          <article class="kpi-card card">
+            <span class="kpi-label">Seguindo</span>
+            <div class="kpi-value-row">
+              <strong id="kpi-following" class="kpi-value">0</strong>
+              <span id="kpi-following-delta" class="kpi-delta hidden"></span>
+            </div>
+          </article>
+
+          <article class="kpi-card card">
+            <span class="kpi-label">Não seguem de volta</span>
+            <div class="kpi-value-row">
+              <strong id="kpi-not-back" class="kpi-value kpi-warn">0</strong>
+              <span id="kpi-reciprocity" class="kpi-sub">0% mútuos</span>
+            </div>
+          </article>
+
+          <article class="kpi-card card">
+            <span class="kpi-label">Deixaram de seguir</span>
+            <div class="kpi-value-row">
+              <strong id="kpi-unfollowers" class="kpi-value kpi-danger">0</strong>
+              <span id="kpi-unfollowers-hint" class="kpi-sub">desde a base</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Barra de histórico e comparação -->
+        <section class="compare-bar card">
+          <div class="compare-info">
+            <span class="compare-label">Verificação atual:</span>
+            <strong id="current-snapshot-label">—</strong>
+          </div>
+
+          <div class="compare-controls">
+            <label for="baseline-select" class="compare-label">Comparar com:</label>
+            <select id="baseline-select" class="compare-select">
+              <option value="">Sem comparação</option>
+            </select>
+            <button type="button" id="btn-open-history" class="btn btn-sm btn-secondary">Histórico</button>
+          </div>
+        </section>
+
+        <!-- Abas de análise -->
+        <nav class="tabs-nav" aria-label="Categorias de comparação">
+          <button type="button" class="tab-btn active" data-tab="notFollowingBack">
+            <span>Não seguem de volta</span>
+            <span class="tab-pill" id="pill-notFollowingBack">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="youDontFollowBack">
+            <span>Você não segue</span>
+            <span class="tab-pill" id="pill-youDontFollowBack">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="unfollowers">
+            <span>Deixaram de seguir</span>
+            <span class="tab-pill" id="pill-unfollowers">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="mutuals">
+            <span>Mútuos</span>
+            <span class="tab-pill" id="pill-mutuals">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="newFollowers">
+            <span>Novos seguidores</span>
+            <span class="tab-pill" id="pill-newFollowers">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="whitelisted">
+            <span>Ignorados</span>
+            <span class="tab-pill" id="pill-whitelisted">0</span>
+          </button>
+        </nav>
+
+        <!-- Toolbar da lista -->
+        <section class="list-toolbar card">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="search-input" class="search-input" placeholder="Buscar por @usuario ou nome...">
+            </div>
+
+            <div class="export-actions">
+              <button type="button" id="btn-export-csv" class="btn btn-sm btn-secondary" title="Exportar lista filtrada em CSV">CSV</button>
+              <button type="button" id="btn-export-json" class="btn btn-sm btn-secondary" title="Exportar lista filtrada em JSON">JSON</button>
+            </div>
+          </div>
+
+          <div class="filters-row">
+            <select id="filter-verified" class="filter-select" aria-label="Filtro de verificação">
+              <option value="all">Verificação: Todas</option>
+              <option value="verified">Somente verificadas</option>
+              <option value="unverified">Não verificadas</option>
+            </select>
+
+            <select id="filter-privacy" class="filter-select" aria-label="Filtro de privacidade">
+              <option value="all">Privacidade: Todas</option>
+              <option value="public">Somente públicas</option>
+              <option value="private">Somente privadas</option>
+            </select>
+
+            <select id="sort-select" class="filter-select" aria-label="Ordenação">
+              <option value="az">Ordem: A → Z</option>
+              <option value="za">Ordem: Z → A</option>
+              <option value="name">Ordem: Nome</option>
+              <option value="recent">Ordem: Mais recentes</option>
+            </select>
+
+            <label id="hide-whitelist-wrap" class="chip-toggle">
+              <input type="checkbox" id="toggle-hide-whitelist" checked>
+              <span>Ocultar ignorados</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Aviso de 1ª verificação na aba Deixaram de seguir / Novos seguidores -->
+        <section id="baseline-hint-card" class="hint-card card hidden">
+          <h3>Primeira verificação registrada!</h3>
+          <p>
+            O Instagram não informa retroativamente quem deixou de te seguir. A detecção de
+            <strong>quem deixou de seguir</strong> e <strong>novos seguidores</strong> funciona a partir da
+            sua <strong>2ª verificação</strong> (ou importando um arquivo ZIP/JSON anterior para comparar).
+          </p>
+        </section>
+
+        <!-- Lista de resultados -->
+        <section class="results-section">
+          <div class="results-meta">
+            <span id="results-count-label">0 perfis</span>
+          </div>
+          <ul id="user-list" class="user-list"></ul>
+          <div id="list-sentinel" class="list-sentinel"></div>
+          <div id="list-empty-state" class="list-empty hidden">
+            <p id="list-empty-text">Nenhum perfil encontrado para os filtros atuais.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Toast de notificações -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Modal Importar ZIP / JSON -->
+    <dialog id="modal-import" class="modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Importar Exportação Oficial</h2>
+          <button type="button" class="icon-btn modal-close" data-close-modal="modal-import" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <details class="guide-details">
+            <summary>Como baixar seus seguidores na Central de Contas da Meta</summary>
+            <ol class="guide-steps">
+              <li>No Instagram, acesse <strong>Configurações → Central de Contas</strong>.</li>
+              <li>Clique em <strong>Suas informações e permissões → Baixar suas informações</strong>.</li>
+              <li>Escolha sua conta, selecione <strong>Algumas de suas informações</strong> e marque <strong>Seguidores e seguindo</strong>.</li>
+              <li>Em <strong>Formato</strong>, selecione <strong>JSON</strong> (recomendado) e clique em Criar arquivos.</li>
+              <li>Quando o <code>.zip</code> ficar pronto, arraste-o para a área abaixo (ou envie os arquivos <code>followers_1.json</code> e <code>following.json</code>).</li>
+            </ol>
+          </details>
+
+          <div id="drop-zone" class="drop-zone" tabindex="0">
+            <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p><strong>Arraste o arquivo .zip ou .json aqui</strong></p>
+            <p class="drop-sub">ou clique para selecionar do computador</p>
+            <input type="file" id="import-file-input" class="sr-only" multiple accept=".zip,.json,.html,.htm">
+          </div>
+
+          <div id="import-preview" class="import-preview hidden">
+            <div class="import-summary">
+              <span class="badge badge-accent" id="import-source-badge">ZIP</span>
+              <span id="import-counts-text"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="import-account-input">Conta do Instagram (@usuario):</label>
+              <input type="text" id="import-account-input" class="text-input" placeholder="ex: meu_perfil">
+            </div>
+
+            <p id="import-warning-text" class="warning-text hidden"></p>
+          </div>
+
+          <p id="import-error-text" class="error-text hidden"></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-import">Cancelar</button>
+          <button type="button" id="btn-confirm-import" class="btn btn-primary" disabled>Salvar verificação</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Modal Histórico -->
+    <dialog id="modal-history" class="modal">
+      <div class="modal-card modal-card-lg">
+        <div class="modal-header">
+          <h2>Histórico de Verificações</h2>
+          <button type="button" class="icon-btn modal-close" data-close-modal="modal-history" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <p class="modal-desc">
+            Cada verificação fica salva localmente no seu navegador para comparar mudanças ao longo do tempo.
+          </p>
+          <div id="history-list" class="history-list"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-history">Fechar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Modal Configurações & Backup -->
+    <dialog id="modal-settings" class="modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Configurações e Backup</h2>
+          <button type="button" class="icon-btn modal-close" data-close-modal="modal-settings" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="settings-section">
+            <h3>Backup dos dados locais</h3>
+            <p class="modal-desc">
+              Exporte todas as suas contas, histórico de snapshots e lista de ignorados em um arquivo JSON ou restaure um backup anterior.
+            </p>
+            <div class="settings-btn-row">
+              <button type="button" id="btn-backup-export" class="btn btn-secondary">Exportar backup completo (.json)</button>
+              <button type="button" id="btn-backup-restore" class="btn btn-secondary">Restaurar backup</button>
+              <input type="file" id="backup-file-input" class="sr-only" accept=".json">
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>Gerenciar conta atual</h3>
+            <p class="modal-desc" id="settings-account-info">Nenhuma conta selecionada.</p>
+            <div class="settings-btn-row">
+              <button type="button" id="btn-clear-history" class="btn btn-danger">Limpar histórico desta conta</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>Privacidade e Segurança</h3>
+            <ul class="privacy-list">
+              <li>Todos os dados são armazenados localmente no seu navegador (IndexedDB).</li>
+              <li>Nenhum dado ou cookie é enviado para servidores externos.</li>
+              <li>A extensão é somente leitura e nunca executa ações de seguir/deixar de seguir automaticamente.</li>
+              <li>Em contas grandes (+5.000), prefira o <strong>Modo Seguro</strong> ou a importação de ZIP oficial.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-close-modal="modal-settings">Concluir</button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

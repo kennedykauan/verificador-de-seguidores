@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>RUNNING</title>
+</head>
+<body>
+  <pre id="test-report">RUNNING</pre>
+  <script>
+    function reportFatal(name, err) {
+      var payload = { total: 1, passed: 0, failed: 1, results: [{ name: name, ok: false, error: String(err) }] };
+      var el = document.getElementById('test-report');
+      if (el && el.textContent === 'RUNNING') {
+        el.textContent = JSON.stringify(payload);
+      }
+      fetch('/__test_done__', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    }
+    window.addEventListener('error', function (e) {
+      reportFatal('window.error', e.message || e.error);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      reportFatal('unhandledrejection', e.reason);
+    });
+  </script>
+  <script type="module" src="./core.test.js"></script>
+</body>
+</html>
